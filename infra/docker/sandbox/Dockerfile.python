@@ -1,0 +1,16 @@
+FROM python:3.12-alpine
+
+# Security: create non-root user
+RUN addgroup -S sandbox && adduser -S sandbox -G sandbox
+
+# Minimal dependencies only
+RUN pip install --no-cache-dir --quiet numpy 2>/dev/null || true
+
+# Working directory
+RUN mkdir -p /sandbox && chown sandbox:sandbox /sandbox
+
+USER sandbox
+WORKDIR /sandbox
+
+# Health check
+HEALTHCHECK NONE
